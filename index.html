@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT cats</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- https://www.bootstrapcdn.com/ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <h1>JWT cats</h1>
+    <div id="app">
+
+        <div v-if="!loggedIn">
+            <input v-model="auth.username" placeholder="Username" type="text">
+            <input v-model="auth.password" placeholder="Password" type="password">
+            <button @click="login">Login</button>
+            <p v-if="authMessage">{{ authMessage }}</p>
+        </div>
+        <div v-else>
+            <p>Logged in as {{ auth.username }}, role: {{ role }}</p>
+            <div v-if="cats.length > 0">
+                <h2>Cats</h2>
+                <ul>
+                    <li v-for="cat in cats" :key="cat.id">{{ cat.name }}</li>
+                </ul>
+            </div>
+            <div v-else>
+                <p>No cats yet</p>
+            </div>
+            <p v-if="message">{{ message }}</p>
+        </div>
+
+        <div v-if="role=='Admin'">
+            <input v-model="newCat.name" placeholder="New cat name" type="text">
+            <input v-model="newCat.weight" placeholder="New cat weight" type="number">
+            <button @click="addCat()">Add cat</button>
+        </div>
+
+        <!-- TODO delete, update-->
+
+    </div>
+    <script src="index.js"></script>
+</body>
+
+</html>
