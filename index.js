@@ -29,6 +29,15 @@ Vue.createApp({
                     this.authMessage = "Authentication failed - " + ex.message;
                 });
         },
+        logout() {
+            this.jwtToken = null;
+            this.role = null;
+            this.loggedIn = false;
+            this.auth = { username: "", password: "" };
+            this.cats = [];
+            this.message = null;
+            this.authMessage = "Logged out successfully";
+        },
         getCats() {
             axios.get(catsUrl, {
                 headers: {

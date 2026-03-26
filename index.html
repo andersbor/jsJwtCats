@@ -22,7 +22,10 @@
             <p v-if="authMessage">{{ authMessage }}</p>
         </div>
         <div v-else>
-            <p>Logged in as {{ auth.username }}, role: {{ role }}</p>
+            <p>
+                Logged in as {{ auth.username }}, role: {{ role }}
+                <button @click="logout">Logout</button>
+            </p>
             <div v-if="cats.length > 0">
                 <h2>Cats</h2>
                 <ul>
