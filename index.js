@@ -1,9 +1,9 @@
 //authUrl = "http://localhost:5240/api/Auth/login";
-authUrl = "https://anbo-restcatjwt.azurewebsites.net/api/Auth/login";
+const authUrl = "https://anbo-restcatjwt.azurewebsites.net/api/Auth/login";
 //catsUrl = "http://localhost:5240/api/Cats";
-catsUrl = "https://anbo-restcatjwt.azurewebsites.net/api/Cats";
+const catsUrl = "https://anbo-restcatjwt.azurewebsites.net/api/Cats";
 
-tokenName = "userInfo";
+const tokenName = "userInfo";
 
 Vue.createApp({
     data() {
@@ -50,7 +50,7 @@ Vue.createApp({
         getCats() {
             axios.get(catsUrl, {
                 headers: {
-                    // TODO - move to interceptor 
+                    // TODO - move to axios interceptor 
                     // https://sandip-shrestha.medium.com/axios-interceptors-with-practical-examples-e3e957b3653f
                     //'Authorization': `Bearer ${this.jwtToken}`
                     'Authorization': 'Bearer ' + this.userInfo.token
@@ -62,10 +62,12 @@ Vue.createApp({
                 })
                 .catch(ex => {
                     this.message = "Failed to fetch cats - " + ex.message;
+                    console.log(this.message);
                 });
 
         },
         addCat() {
+            // TODO - validation
             axios.post(catsUrl, this.newCat, {
                 headers: { // TODO - move to interceptor
                     'Authorization': 'Bearer ' + this.userInfo.token
@@ -78,9 +80,11 @@ Vue.createApp({
                 })
                 .catch(ex => {
                     this.message = "Failed to add cat - " + ex.message;
+                    console.log(this.message);
                 });
         },
         deleteCat(catId) {
+            // TODO validation
             axios.delete(`${catsUrl}/${catId}`, {
                 headers: { // TODO - move to interceptor
                     'Authorization': 'Bearer ' + this.userInfo.token
@@ -92,6 +96,7 @@ Vue.createApp({
                 })
                 .catch(ex => {
                     this.message = "Failed to delete cat - " + ex.message;
+                    console.log(this.message);
                 });
         }
     }

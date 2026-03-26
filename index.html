@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JWT cats</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <!-- https://www.bootstrapcdn.com/ -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 
@@ -17,13 +17,14 @@
         <div v-if="!userInfo">
             <input v-model="auth.username" placeholder="Username" type="text">
             <input v-model="auth.password" placeholder="Password" type="password">
-            <button @click="login">Login</button>
+            <button class="btn" @click="login">Login</button>
             <p v-if="authMessage">{{ authMessage }}</p>
         </div>
         <div v-else>
             <p>
-                Logged in as {{ userInfo.username }}, role: {{ userInfo.role }}
-                <button @click="logout">Logout</button>
+                Logged in as <span style="font-style: italic">{{ userInfo.username }}</span>, 
+                role: <span style="font-style: italic">{{ userInfo.role }}</span> 
+                <button class="btn btn-primary" @click="logout">Logout</button>
             </p>
             <div v-if="cats.length > 0">
                 <h2>Cats</h2>
