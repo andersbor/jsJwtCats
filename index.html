@@ -14,8 +14,7 @@
 <body>
     <h1>JWT cats</h1>
     <div id="app">
-
-        <div v-if="!loggedIn">
+        <div v-if="!userInfo">
             <input v-model="auth.username" placeholder="Username" type="text">
             <input v-model="auth.password" placeholder="Password" type="password">
             <button @click="login">Login</button>
@@ -23,14 +22,25 @@
         </div>
         <div v-else>
             <p>
-                Logged in as {{ auth.username }}, role: {{ role }}
+                Logged in as {{ userInfo.username }}, role: {{ userInfo.role }}
                 <button @click="logout">Logout</button>
             </p>
             <div v-if="cats.length > 0">
                 <h2>Cats</h2>
-                <ul>
-                    <li v-for="cat in cats" :key="cat.id">{{ cat.name }}</li>
-                </ul>
+                <table class="table table-striped">
+                    <tr>
+                        <th>Name</th>
+                        <th>Weight</th>
+                        <th>Actions</th>
+                    </tr>
+                    <tr v-for="cat in cats" :key="cat.id">
+                        <td>{{ cat.name }}</td>
+                        <td>{{ cat.weight }}</td>
+                        <td>
+                            <button class="btn btn-danger" @click="deleteCat(cat.id)">Delete</button>
+                        </td>
+                    </tr>
+                </table>
             </div>
             <div v-else>
                 <p>No cats yet</p>
@@ -38,7 +48,7 @@
             <p v-if="message">{{ message }}</p>
         </div>
 
-        <div v-if="role=='Admin'">
+        <div v-if="userInfo && userInfo.role=='Admin'">
             <input v-model="newCat.name" placeholder="New cat name" type="text">
             <input v-model="newCat.weight" placeholder="New cat weight" type="number">
             <button @click="addCat()">Add cat</button>

@@ -3,36 +3,45 @@ authUrl = "https://anbo-restcatjwt.azurewebsites.net/api/Auth/login";
 //catsUrl = "http://localhost:5240/api/Cats";
 catsUrl = "https://anbo-restcatjwt.azurewebsites.net/api/Cats";
 
+tokenName = "userInfo";
+
 Vue.createApp({
     data() {
+        console.log("data function called");
         return {
             auth: { username: "", password: "" },
-            loggedIn: false,
+            userInfo: null,
             authMessage: null,
-            jwtToken: null,
-            role: null,
             cats: [],
             message: null,
             newCat: { name: "", weight: null }
+        }
+    },
+    created() {
+        userInfoStr = localStorage.getItem(tokenName);
+        if (userInfoStr != null) {
+            this.userInfo = JSON.parse(userInfoStr);
+            this.getCats(); // Fetch cats immediately if user is already logged in
         }
     },
     methods: {
         login() {
             axios.post(authUrl, this.auth)
                 .then(response => {
-                    this.jwtToken = response.data.token;
-                    this.role = response.data.role;
-                    this.loggedIn = true;
-                    this.authMessage = "Authentication successful";
+                    this.userInfo = {
+                        username: this.auth.username,
+                        role: response.data.role,
+                        token: response.data.token
+                    };
+                    localStorage.setItem(tokenName, JSON.stringify(this.userInfo)); this.authMessage = "Authentication successful";
                     this.getCats(); // Fetch cats immediately after successful login
                 }).catch(ex => {
                     this.authMessage = "Authentication failed - " + ex.message;
                 });
         },
         logout() {
-            this.jwtToken = null;
-            this.role = null;
-            this.loggedIn = false;
+            localStorage.removeItem(tokenName); // Remove token from localStorage
+            this.userInfo = null; // Clear userInfo in Vue app
             this.auth = { username: "", password: "" };
             this.cats = [];
             this.message = null;
@@ -44,7 +53,7 @@ Vue.createApp({
                     // TODO - move to interceptor 
                     // https://sandip-shrestha.medium.com/axios-interceptors-with-practical-examples-e3e957b3653f
                     //'Authorization': `Bearer ${this.jwtToken}`
-                    'Authorization': 'Bearer ' + this.jwtToken
+                    'Authorization': 'Bearer ' + this.userInfo.token
                 }
             })
                 .then(response => {
@@ -53,14 +62,13 @@ Vue.createApp({
                 })
                 .catch(ex => {
                     this.message = "Failed to fetch cats - " + ex.message;
-                    // TODO error message
                 });
 
         },
         addCat() {
             axios.post(catsUrl, this.newCat, {
                 headers: { // TODO - move to interceptor
-                    'Authorization': 'Bearer ' + this.jwtToken
+                    'Authorization': 'Bearer ' + this.userInfo.token
                 }
             })
                 .then(response => {
@@ -75,7 +83,7 @@ Vue.createApp({
         deleteCat(catId) {
             axios.delete(`${catsUrl}/${catId}`, {
                 headers: { // TODO - move to interceptor
-                    'Authorization': 'Bearer ' + this.jwtToken
+                    'Authorization': 'Bearer ' + this.userInfo.token
                 }
             })
                 .then(() => {
@@ -86,6 +94,5 @@ Vue.createApp({
                     this.message = "Failed to delete cat - " + ex.message;
                 });
         }
-
     }
 }).mount("#app")
