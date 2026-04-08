@@ -17,7 +17,7 @@
         <div v-if="!userInfo">
             <input v-model="auth.username" placeholder="Username" type="text">
             <input v-model="auth.password" placeholder="Password" type="password">
-            <button class="btn" @click="login">Login</button>
+            <button class="btn btn-primary" @click="login">Login</button>
             <p v-if="authMessage">{{ authMessage }}</p>
         </div>
         <div v-else>
@@ -38,7 +38,9 @@
                         <td>{{ cat.name }}</td>
                         <td>{{ cat.weight }}</td>
                         <td>
-                            <button class="btn btn-danger" @click="deleteCat(cat.id)">Delete</button>
+                            <button
+                            :disabled="userInfo.role !== 'Admin'"
+                            class="btn btn-danger" @click="deleteCat(cat.id)">Delete</button>
                         </td>
                     </tr>
                 </table>
